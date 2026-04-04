@@ -101,10 +101,10 @@ See the [Expo EAS Build docs](https://docs.expo.dev/build/introduction/) for mor
 npm test
 
 # Unit tests only
-npx jest --testPathPattern="__tests__/unit"
+npx jest --testPathPatterns="__tests__/unit"
 
 # Property-based tests only
-npx jest --testPathPattern="__tests__/property"
+npx jest --testPathPatterns="__tests__/property"
 
 # With coverage
 npx jest --coverage

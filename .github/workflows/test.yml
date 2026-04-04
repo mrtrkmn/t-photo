@@ -27,10 +27,10 @@ jobs:
         run: npm ci --legacy-peer-deps
 
       - name: Run unit tests
-        run: npx jest --testPathPattern="__tests__/unit" --ci --coverage
+        run: npx jest --testPathPatterns="__tests__/unit" --ci --coverage
 
       - name: Run property-based tests
-        run: npx jest --testPathPattern="__tests__/property" --ci
+        run: npx jest --testPathPatterns="__tests__/property" --ci
 
       - name: Upload coverage
         if: matrix.node-version == 22
