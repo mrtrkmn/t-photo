@@ -30,17 +30,69 @@ Built with React Native (Expo), TypeScript, and SQLite.
 
 ## Getting Started
 
+### Prerequisites
+
+- Node.js 20+
+- [Expo CLI](https://docs.expo.dev/get-started/installation/) (`npx expo` works out of the box)
+- For iOS: macOS with Xcode installed (simulator or physical device via [Expo Go](https://apps.apple.com/app/expo-go/id982107779))
+- For Android: Android Studio with an emulator, or a physical device with [Expo Go](https://play.google.com/store/apps/details?id=host.exp.exponent)
+
+### Install
+
 ```bash
-# Install dependencies
+git clone https://github.com/mrtrkmn/t-photo.git
+cd t-photo
 npm install --legacy-peer-deps
-
-# Start the Expo dev server
-npm start
-
-# Run on iOS / Android
-npm run ios
-npm run android
 ```
+
+### Run on a Physical Device (Easiest)
+
+1. Install **Expo Go** on your phone ([iOS](https://apps.apple.com/app/expo-go/id982107779) / [Android](https://play.google.com/store/apps/details?id=host.exp.exponent))
+2. Start the dev server:
+   ```bash
+   npx expo start
+   ```
+3. Scan the QR code shown in the terminal with your phone's camera (iOS) or the Expo Go app (Android)
+
+### Run on iOS Simulator (macOS only)
+
+Requires Xcode installed with iOS simulators.
+
+```bash
+npx expo start --ios
+```
+
+This launches the Expo dev server and opens the app in the iOS Simulator automatically.
+
+### Run on Android Emulator
+
+Requires Android Studio with at least one AVD (Android Virtual Device) configured.
+
+```bash
+npx expo start --android
+```
+
+This launches the Expo dev server and opens the app in the running Android emulator.
+
+### Build a Standalone App
+
+To create an installable `.apk` (Android) or `.ipa` (iOS) that doesn't need Expo Go:
+
+```bash
+# Install EAS CLI
+npm install -g eas-cli
+
+# Configure (first time only)
+eas build:configure
+
+# Build for Android (produces .apk)
+eas build --platform android --profile preview
+
+# Build for iOS (requires Apple Developer account)
+eas build --platform ios --profile preview
+```
+
+See the [Expo EAS Build docs](https://docs.expo.dev/build/introduction/) for more details.
 
 ## Running Tests
 
